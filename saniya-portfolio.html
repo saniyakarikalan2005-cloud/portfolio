@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saniya K — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EDF0EE;
+    --panel: #FFFFFF;
+    --ink: #161C24;
+    --muted: #5B6672;
+    --line: #D3D9D6;
+    --alert: #B23A34;
+    --secure: #2E6F5E;
+    --gold: #A9791F;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--secure); color:#fff;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Top status bar ---------- */
+  .statusbar{
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .statusbar-inner{
+    max-width:920px;
+    margin:0 auto;
+    padding:14px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--muted);
+  }
+  .statusbar-inner .dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--secure);
+    margin-right:7px;
+    box-shadow:0 0 0 3px rgba(46,111,94,0.15);
+  }
+  .statusbar-links{display:flex; gap:18px;}
+  .statusbar-links a{text-decoration:none; color:var(--muted); transition:color .15s;}
+  .statusbar-links a:hover{color:var(--ink);}
+
+  /* ---------- Hero: terminal panel ---------- */
+  .hero{
+    padding:64px 0 40px;
+  }
+  .terminal{
+    background:var(--ink);
+    color:#DDE6E2;
+    border-radius:8px;
+    padding:24px 26px 28px;
+    font-family:var(--mono);
+    font-size:14px;
+    box-shadow:0 18px 40px -20px rgba(22,28,36,0.45);
+  }
+  .terminal-head{
+    display:flex;
+    gap:7px;
+    margin-bottom:18px;
+  }
+  .terminal-head span{
+    width:10px; height:10px; border-radius:50%;
+    background:#3A4552;
+  }
+  .terminal-line{margin-bottom:6px; white-space:pre-wrap;}
+  .terminal-label{color:#7C8B9A;}
+  .terminal-val{color:#E9EFEC;}
+  .terminal .ok{color:#6FBF9A;}
+  #typed-name{color:#fff; font-weight:600;}
+  .cursor{
+    display:inline-block;
+    width:8px; height:16px;
+    background:#6FBF9A;
+    margin-left:2px;
+    vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-title{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 54px);
+    letter-spacing:-0.01em;
+    margin-top:30px;
+    line-height:1.1;
+  }
+  .hero-role{
+    font-family:var(--mono);
+    color:var(--secure);
+    font-size:15px;
+    margin-top:10px;
+    letter-spacing:0.02em;
+  }
+  .hero-objective{
+    margin-top:18px;
+    max-width:640px;
+    color:var(--muted);
+    font-size:16px;
+  }
+  .hero-meta{
+    margin-top:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .hero-meta a{text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px;}
+  .hero-meta a:hover{border-color:var(--secure); color:var(--secure);}
+
+  /* ---------- Section framing ---------- */
+  section{padding:52px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:26px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .section-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--secure);
+    background:rgba(46,111,94,0.08);
+    padding:3px 8px;
+    border-radius:4px;
+    letter-spacing:0.05em;
+  }
+  .section-head h2{
+    font-family:var(--mono);
+    font-size:20px;
+    font-weight:600;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- Skills network ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:36px;
+    align-items:center;
+  }
+  #network-svg{width:100%; height:auto;}
+  .skills-list{display:flex; flex-direction:column; gap:10px;}
+  .skill-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .skill-row .lvl{color:var(--secure); font-size:11px;}
+
+  @media (max-width:680px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Projects as log entries ---------- */
+  .log{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--secure);
+    border-radius:6px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .log-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .log-title{font-family:var(--mono); font-weight:600; font-size:15px;}
+  .log-status{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--secure);
+    border:1px solid var(--secure);
+    padding:2px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .log ul{
+    margin-top:12px;
+    padding-left:18px;
+    color:var(--muted);
+    font-size:14.5px;
+  }
+  .log ul li{margin-bottom:5px;}
+  .log-stack{
+    margin-top:12px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:11px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:4px;
+    color:var(--muted);
+  }
+
+  /* ---------- Internship ---------- */
+  .intern-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px 22px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .intern-icon{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:50%;
+    width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .intern-role{font-family:var(--mono); font-weight:600; font-size:15px;}
+  .intern-org{color:var(--muted); font-size:13.5px; margin-top:2px;}
+  .intern-desc{margin-top:10px; color:var(--muted); font-size:14.5px;}
+
+  /* ---------- Education timeline ---------- */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:6px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{position:relative; margin-bottom:26px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-26px; top:4px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--panel);
+    border:2px solid var(--secure);
+  }
+  .tl-degree{font-family:var(--mono); font-weight:600; font-size:15px;}
+  .tl-school{color:var(--muted); font-size:13.5px; margin-top:2px;}
+  .tl-score{
+    display:inline-block;
+    margin-top:8px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--gold);
+    background:rgba(169,121,31,0.08);
+    padding:3px 9px;
+    border-radius:4px;
+  }
+
+  /* ---------- Certs & languages ---------- */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+  }
+  @media (max-width:680px){ .split{grid-template-columns:1fr;} }
+  .cert-item{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:12px;
+    font-size:14.5px;
+  }
+  .cert-item .mark{color:var(--secure); font-family:var(--mono);}
+  .lang-badges{display:flex; gap:10px; flex-wrap:wrap;}
+  .lang-badge{
+    font-family:var(--mono);
+    font-size:13px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:8px 16px;
+    border-radius:6px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0 50px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:center;
+  }
+  footer a{color:var(--secure); text-decoration:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="statusbar-inner">
+      <span><span class="dot"></span>status: available for opportunities</span>
+      <div class="statusbar-links">
+        <a href="#projects">projects</a>
+        <a href="#education">education</a>
+        <a href="#contact">contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="terminal">
+        <div class="terminal-head"><span></span><span></span><span></span></div>
+        <div class="terminal-line"><span class="terminal-label">$</span> <span class="terminal-val">init --profile</span></div>
+        <div class="terminal-line"><span class="terminal-label">name:</span> <span id="typed-name"></span><span class="cursor"></span></div>
+        <div class="terminal-line"><span class="terminal-label">role:</span> <span class="terminal-val">Full Stack Developer (Fresher)</span></div>
+        <div class="terminal-line"><span class="terminal-label">location:</span> <span class="terminal-val">Sivaganga, Tamil Nadu</span></div>
+        <div class="terminal-line"><span class="ok">✓ profile loaded</span></div>
+      </div>
+
+      <h1 class="hero-title">Saniya K</h1>
+      <div class="hero-role">// Aspiring Full Stack Developer — Python · SQL · MongoDB · AI</div>
+      <p class="hero-objective">Motivated and detail-oriented fresher with a strong foundation in Python, SQL, MongoDB, and AI concepts. Eager to apply academic knowledge and hands-on project experience to build efficient, scalable, and user-friendly applications while continuously growing technical skills.</p>
+
+      <div class="hero-meta">
+        <span>+91 6384311046</span>
+        <a href="mailto:saniyakarikalan2005@gmail.com">saniyakarikalan2005@gmail.com</a>
+        <a href="https://linkedin.com/in/saniya-karikalan-843997371" target="_blank" rel="noopener">linkedin.com/in/saniya-karikalan</a>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <span class="section-tag">01</span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <svg id="network-svg" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="170" y1="130" x2="90" y2="60" stroke="#D3D9D6" stroke-width="1.5"/>
+          <line x1="170" y1="130" x2="250" y2="60" stroke="#D3D9D6" stroke-width="1.5"/>
+          <line x1="170" y1="130" x2="70" y2="200" stroke="#D3D9D6" stroke-width="1.5"/>
+          <line x1="170" y1="130" x2="270" y2="200" stroke="#D3D9D6" stroke-width="1.5"/>
+          <circle cx="170" cy="130" r="30" fill="#161C24"/>
+          <text x="170" y="126" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="10" font-weight="600">SANIYA</text>
+          <text x="170" y="139" text-anchor="middle" fill="#6FBF9A" font-family="IBM Plex Mono" font-size="8">core</text>
+
+          <circle cx="90" cy="60" r="24" fill="#FFFFFF" stroke="#2E6F5E" stroke-width="1.5"/>
+          <text x="90" y="58" text-anchor="middle" fill="#161C24" font-family="IBM Plex Mono" font-size="9.5" font-weight="600">Python</text>
+          <text x="90" y="70" text-anchor="middle" fill="#5B6672" font-family="IBM Plex Mono" font-size="7">language</text>
+
+          <circle cx="250" cy="60" r="24" fill="#FFFFFF" stroke="#2E6F5E" stroke-width="1.5"/>
+          <text x="250" y="58" text-anchor="middle" fill="#161C24" font-family="IBM Plex Mono" font-size="9.5" font-weight="600">SQL</text>
+          <text x="250" y="70" text-anchor="middle" fill="#5B6672" font-family="IBM Plex Mono" font-size="7">database</text>
+
+          <circle cx="70" cy="200" r="24" fill="#FFFFFF" stroke="#2E6F5E" stroke-width="1.5"/>
+          <text x="70" y="198" text-anchor="middle" fill="#161C24" font-family="IBM Plex Mono" font-size="9.5" font-weight="600">MongoDB</text>
+          <text x="70" y="210" text-anchor="middle" fill="#5B6672" font-family="IBM Plex Mono" font-size="7">database</text>
+
+          <circle cx="270" cy="200" r="24" fill="#FFFFFF" stroke="#2E6F5E" stroke-width="1.5"/>
+          <text x="270" y="198" text-anchor="middle" fill="#161C24" font-family="IBM Plex Mono" font-size="9.5" font-weight="600">AI</text>
+          <text x="270" y="210" text-anchor="middle" fill="#5B6672" font-family="IBM Plex Mono" font-size="7">concepts</text>
+        </svg>
+
+        <div class="skills-list">
+          <div class="skill-row"><span>Programming — Python</span><span class="lvl">applied in 2 projects</span></div>
+          <div class="skill-row"><span>Databases — MongoDB, SQL</span><span class="lvl">core</span></div>
+          <div class="skill-row"><span>Concepts — AI fundamentals</span><span class="lvl">academic</span></div>
+          <div class="skill-row"><span>Tools — Anaconda, Spyder, Jupyter</span><span class="lvl">daily use</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <span class="section-tag">02</span>
+        <h2>Projects</h2>
+      </div>
+
+      <div class="log">
+        <div class="log-top">
+          <span class="log-title">Network Intrusion Detection System</span>
+          <span class="log-status">status: complete</span>
+        </div>
+        <ul>
+          <li>Developed a system to detect unauthorized or malicious network activity using Python.</li>
+          <li>Built and tested using Anaconda Navigator and Spyder (Python 3.12) as the development environment.</li>
+        </ul>
+        <div class="log-stack">
+          <span class="chip">Python</span>
+          <span class="chip">Anaconda</span>
+          <span class="chip">Spyder</span>
+        </div>
+      </div>
+
+      <div class="log">
+        <div class="log-top">
+          <span class="log-title">Random Password Generator</span>
+          <span class="log-status">status: complete</span>
+        </div>
+        <ul>
+          <li>Designed and developed a Python-based application to generate secure, random passwords.</li>
+          <li>Implemented and tested using Jupyter Notebook.</li>
+        </ul>
+        <div class="log-stack">
+          <span class="chip">Python</span>
+          <span class="chip">Jupyter Notebook</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="internship" class="reveal">
+      <div class="section-head">
+        <span class="section-tag">03</span>
+        <h2>Internship</h2>
+      </div>
+      <div class="intern-card">
+        <div class="intern-icon">IN</div>
+        <div>
+          <div class="intern-role">Python Programming Intern</div>
+          <div class="intern-org">Besant Technologies</div>
+          <p class="intern-desc">Gained hands-on training in Python programming fundamentals, problem-solving, and application development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="section-head">
+        <span class="section-tag">04</span>
+        <h2>Education</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-degree">Master of Computer Applications (MCA)</div>
+          <div class="tl-school">K.L.N. College of Engineering</div>
+          <span class="tl-score">CGPA 8.1</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-degree">Bachelor of Commerce with Computer Applications (B.Com CA)</div>
+          <div class="tl-school">E.M.G. Yadava Women's College, Madurai</div>
+          <span class="tl-score">CGPA 7.70</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-degree">Higher Secondary School (HSS)</div>
+          <div class="tl-school">St. Anne's Matriculation Higher Secondary School</div>
+          <span class="tl-score">56%</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-degree">Secondary School (SSLC)</div>
+          <div class="tl-school">St. Anne's Matriculation Higher Secondary School</div>
+          <span class="tl-score">53%</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs" class="reveal">
+      <div class="section-head">
+        <span class="section-tag">05</span>
+        <h2>Certifications & Languages</h2>
+      </div>
+      <div class="split">
+        <div>
+          <div class="cert-item"><span class="mark">✓</span><span>Python Programming Certification</span></div>
+          <div class="cert-item"><span class="mark">✓</span><span>DCA (Diploma in Computer Applications)</span></div>
+        </div>
+        <div class="lang-badges">
+          <span class="lang-badge">Tamil</span>
+          <span class="lang-badge">English</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contact">
+    <p>Sivaganga, Tamil Nadu &nbsp;·&nbsp; +91 6384311046 &nbsp;·&nbsp; <a href="mailto:saniyakarikalan2005@gmail.com">saniyakarikalan2005@gmail.com</a></p>
+    <p style="margin-top:6px;">&copy; 2026 Saniya K</p>
+  </footer>
+
+<script>
+  // Typing effect for name in terminal
+  const name = "Saniya K";
+  const el = document.getElementById('typed-name');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){
+    el.textContent = name;
+  } else {
+    let i = 0;
+    (function type(){
+      if(i <= name.length){
+        el.textContent = name.slice(0, i);
+        i++;
+        setTimeout(type, 90);
+      }
+    })();
+  }
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+    items.forEach(item => io.observe(item));
+  } else {
+    items.forEach(item => item.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
